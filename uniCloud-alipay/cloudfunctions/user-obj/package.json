@@ -1,0 +1,7 @@
+{
+  "name": "user-obj",
+  "version": "1.0.0",
+  "description": "校园二手交易 - 用户云对象（注册/登录/退出/资料）",
+  "main": "index.obj.js",
+  "dependencies": {}
+}

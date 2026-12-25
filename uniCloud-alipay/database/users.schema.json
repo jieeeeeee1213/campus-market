@@ -1,0 +1,57 @@
+{
+  "bsonType": "object",
+  "required": ["username", "password_hash", "salt", "nickname", "create_time"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "用户ID，数据库自动生成"
+    },
+    "username": {
+      "bsonType": "string",
+      "title": "用户名",
+      "description": "登录用户名，3-20 位，全局唯一（注册时由云对象查重）",
+      "minLength": 3,
+      "maxLength": 20,
+      "trim": "both",
+      "required": true
+    },
+    "password_hash": {
+      "bsonType": "string",
+      "title": "密码哈希",
+      "description": "sha256(salt + 明文密码) 的十六进制结果，禁止存明文",
+      "required": true
+    },
+    "salt": {
+      "bsonType": "string",
+      "title": "密码盐",
+      "description": "注册时随机生成的 16 字节盐值（hex 字符串）",
+      "required": true
+    },
+    "nickname": {
+      "bsonType": "string",
+      "title": "昵称",
+      "description": "展示昵称，注册时默认取 username",
+      "minLength": 1,
+      "maxLength": 30,
+      "trim": "both",
+      "required": true
+    },
+    "avatar": {
+      "bsonType": "string",
+      "title": "头像",
+      "description": "头像的云存储 fileID 或图片地址，可为空",
+      "required": false
+    },
+    "create_time": {
+      "bsonType": "number",
+      "title": "创建时间",
+      "description": "注册时间戳（毫秒）",
+      "required": true
+    }
+  }
+}

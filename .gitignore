@@ -1,0 +1,6 @@
+node_modules/
+unpackage/
+.hbuilderx/
+.DS_Store
+# 云对象本地运行参数文件，可能包含测试账号密码，不提交
+**/*.param.js

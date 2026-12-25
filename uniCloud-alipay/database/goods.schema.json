@@ -1,0 +1,81 @@
+{
+  "bsonType": "object",
+  "required": ["user_id", "title", "desc", "price", "category", "status", "create_time", "update_time"],
+  "permission": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "description": "物品ID，数据库自动生成"
+    },
+    "user_id": {
+      "bsonType": "string",
+      "title": "发布者ID",
+      "description": "发布者的 users._id，必填，由云对象从 token 解析后写入",
+      "required": true
+    },
+    "title": {
+      "bsonType": "string",
+      "title": "标题",
+      "description": "物品标题，2-30 字",
+      "minLength": 2,
+      "maxLength": 30,
+      "trim": "both",
+      "required": true
+    },
+    "desc": {
+      "bsonType": "string",
+      "title": "描述",
+      "description": "物品描述，10-500 字",
+      "minLength": 10,
+      "maxLength": 500,
+      "trim": "both",
+      "required": true
+    },
+    "price": {
+      "bsonType": "number",
+      "title": "价格",
+      "description": "价格，0-99999，最多两位小数",
+      "minimum": 0,
+      "maximum": 99999,
+      "required": true
+    },
+    "category": {
+      "bsonType": "string",
+      "title": "分类",
+      "description": "物品分类，只能从固定选项中选择",
+      "enum": ["教材", "数码", "生活用品", "运动", "其他"],
+      "required": true
+    },
+    "images": {
+      "bsonType": "array",
+      "arrayType": "string",
+      "title": "图片",
+      "description": "最多 3 张图片的云存储 fileID",
+      "maxItems": 3,
+      "required": false
+    },
+    "status": {
+      "bsonType": "number",
+      "title": "状态",
+      "description": "0 表示在售，1 表示已下架（软删除）",
+      "enum": [0, 1],
+      "required": true
+    },
+    "create_time": {
+      "bsonType": "number",
+      "title": "创建时间",
+      "description": "发布时间戳（毫秒）",
+      "required": true
+    },
+    "update_time": {
+      "bsonType": "number",
+      "title": "更新时间",
+      "description": "最后更新时间戳（毫秒）",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "goods-obj",
+  "version": "1.0.0",
+  "description": "校园二手交易 - 物品云对象（列表/详情/发布/修改/软删除/我的发布）",
+  "main": "index.obj.js",
+  "dependencies": {}
+}
